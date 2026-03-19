@@ -1,16 +1,16 @@
 ports:
   - {name: out, type: wire, bit: 8, direct: out, side: right}
 software:
-  className: Sawtooth
+  struct_name: Sawtooth
   memSize: 0x10
   methods:
     - note: Start oscilating
       name: freq
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: f
     - note: Stop oscilating
       name: stop
-      type: void
+      type: "()"
       args: []

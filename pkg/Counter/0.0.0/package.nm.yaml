@@ -2,36 +2,36 @@ ports:
   - {name: of, type: wire, bit: 1, direct: out, side: right}
 params: []
 software:
-  className: Prescaler
+  struct_name: Prescaler
   memSize: 0x10
   methods:
     - note: Set counter
       name: set
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: cnt
     - note: Set counter by second
       name: set_sec
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: sec
     - note: Set counter by mili second
       name: set_ms
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: ms
     - note: Sec counter by micro second
       name: set_us
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: us
     - note: Set conter by frequence [Hz]
       name: set_hz
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: f

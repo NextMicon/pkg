@@ -4,22 +4,22 @@ ports:
   - {name: in, type: wire, bit: 1, direct: in, side: right}
 params: []
 software:
-  className: Digital
+  struct_name: Digital
   memSize: 0x10
   methods:
     - note: Select Input (Mode::IN) or Output (Mode::OUT)
       name: set_mode
-      type: void
+      type: "()"
       args:
-        - type: Digital::Mode
+        - type: Mode
           name: mode
     - note: Read value (Mode::IN)
       name: read
-      type: uint32_t
+      type: u32
       args: []
     - note: Write value (Mode::OUT)
       name: write
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: val

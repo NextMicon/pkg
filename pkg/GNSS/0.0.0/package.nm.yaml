@@ -8,12 +8,12 @@ ports:
   - {name: lng, type: wire, bit: 8, direct: out, side: right}
 params: []
 software:
-  className: GNSS
+  struct_name: GNSS
   memSize: 0x10
   methods:
     - note: Send Control Request
       name: sendCtrl
-      type: void
+      type: "()"
       args:
         - type: Req
           name: req

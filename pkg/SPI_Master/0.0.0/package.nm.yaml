@@ -4,18 +4,18 @@ ports:
   - {name: mosi, type: wire, bit: 1, direct: out, side: right}
 params: []
 software:
-  className: SPI_Master
+  struct_name: SPI_Master
   memSize: 0x10
   methods:
     - note: Start transaction
       name: start
-      type: void
+      type: "()"
       args:
-        - type: uint8_t
+        - type: u8
           name: setting
     - note: Send and receive byte
       name: transfer
-      type: uint8_t
+      type: u8
       args:
-        - type: uint8_t
+        - type: u8
           name: value

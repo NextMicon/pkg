@@ -5,14 +5,14 @@ ports:
   - {name: ch3, type: wire, bit: 8, direct: in, side: left}
   - {name: out, type: wire, bit: 12, direct: out, side: right}
 software:
-  className: Mixier
+  struct_name: Mixier
   memSize: 0x10
   methods:
     - note: Set volume (0 ~ 15)
       name: set_vol
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: ch
-        - type: uint32_t
+        - type: u32
           name: vol

@@ -9,12 +9,12 @@ ports:
   - {name: z, type: wire, bit: 8, direct: out, side: right}
 params: []
 software:
-  className: Accerometer
+  struct_name: Accerometer
   memSize: 0x10
   methods:
     - note: Send Control Request
       name: sendCtrl
-      type: void
+      type: "()"
       args:
         - type: Req
           name: req

@@ -2,12 +2,12 @@ ports:
   - {name: out, type: wire, bit: 1, direct: out, side: right}
 params: []
 software:
-  className: Analog
+  struct_name: Analog
   memSize: 0x10
   methods:
     - note: Set duty ratio 0~255 (0.0129 = 3.3/256)
       name: duty
-      type: void
+      type: "()"
       args:
-        - type: uint32_t
+        - type: u32
           name: val

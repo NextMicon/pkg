@@ -9,12 +9,12 @@ ports:
   - {name: z, type: wire, bit: 8, direct: out, side: right}
 params: []
 software:
-  className: Gyro
+  struct_name: Gyro
   memSize: 0x10
   methods:
     - note: Send Control Request
       name: sendCtrl
-      type: void
+      type: "()"
       args:
         - type: Req
           name: req

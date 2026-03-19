@@ -1,0 +1,62 @@
+module Triangle (
+    clk: input clock,
+    rst: input reset,
+
+    valid: input logic,
+    ready: output logic,
+    wstrb: input logic<4>,
+    addr: input logic<32>,
+    wdata: input logic<32>,
+    rdata: output logic<32>,
+
+    out: output logic<8>,
+) {
+
+    var threshold: logic<32>;
+    var counter: logic<32>;
+    var direct: logic;  // 0=Step Up, 1=Step Down
+
+    always_ff {
+        if_reset {
+            threshold = 0;
+            counter = 0;
+            out = 0;
+            direct = 0;
+        } else {
+            ready = valid;
+            rdata = threshold;
+            if wstrb[0] { threshold[7:0] = wdata[7:0]; }
+            if wstrb[1] { threshold[15:8] = wdata[15:8]; }
+            if wstrb[2] { threshold[23:16] = wdata[23:16]; }
+            if wstrb[3] { threshold[31:24] = wdata[31:24]; }
+
+            // Wave Generator
+            // on CSR Updated
+            if |wstrb {  // Reset
+                out = 0;
+                counter = 0;
+                direct = 0;
+            } else if threshold == 0 {  // Stop
+                counter = 0;
+                out = 0;
+            } else if counter == threshold {  // Step up / down
+                counter = 0;
+                if out == 8'hFF {
+                    out = 8'hFE;
+                    direct = 1;
+                } else if out == 8'h00 {
+                    out = 8'h01;
+                    direct = 0;
+                } else {
+                    if direct {
+                        out = out - 1;
+                    } else {
+                        out = out + 1;
+                    }
+                }
+            } else {
+                counter = counter + 1;
+            }
+        }
+    }
+}

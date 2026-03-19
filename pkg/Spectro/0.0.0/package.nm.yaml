@@ -6,6 +6,6 @@ params: []
 size: [240, 80]
 textX: 0
 software:
-  className: Spectro
+  struct_name: Spectro
   memSize: 0x1000
   member: []

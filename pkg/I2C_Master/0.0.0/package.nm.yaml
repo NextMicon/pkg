@@ -5,30 +5,30 @@ ports:
   - {name: sda_rx, type: wire, bit: 1, direct: in, side: right}
 params: []
 software:
-  className: I2C_Master
+  struct_name: I2C_Master
   memSize: 0x10
   methods:
     - note: Send I2C (addr,reg,len)
       name: send
-      type: void
+      type: "()"
       args:
-        - type: uint8_t
+        - type: u8
           name: addr
-        - type: uint8_t
+        - type: u8
           name: reg
-        - type: uint8_t
+        - type: u8
           name: msg_len
-        - type: I2C::Next
+        - type: Next
           name: continue
     - note: Receive I2C
       name: recv
-      type: char*
+      type: "&str"
       args:
-        - type: uint8_t
+        - type: u8
           name: addr
-        - type: uint8_t
+        - type: u8
           name: reg
-        - type: uint8_t
+        - type: u8
           name: msg_len
-        - type: I2C::Next
+        - type: Next
           name: continue

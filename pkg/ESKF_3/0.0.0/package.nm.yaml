@@ -1,4 +1,4 @@
-ports: 
+ports:
   - {name: w_trig, type: wire, bit: 1, direct: out, side: left}
   - {name: w_valid, type: wire, bit: 1, direct: in, side: left}
   - {name: w_x, type: wire, bit: 8, direct: in, side: left}
@@ -24,12 +24,12 @@ ports:
   - {name: az, type: wire, bit: 8, direct: out, side: right}
 params: []
 software:
-  className: ESKF
+  struct_name: ESKF
   memSize: 0x20
   methods:
     - note: Set Gain
       name: sendCtrl
-      type: void
+      type: "()"
       args:
         - type: Req
           name: req

@@ -3,52 +3,52 @@ ports:
   - {name: tx, type: wire, bit: 1, direct: out, side: right}
 params: []
 software:
-  className: Serial
+  struct_name: Serial
   memSize: 0x10
   methods:
     - note: Set Baudrate
       name: baud
-      type: Serial&
+      type: "&mut Self"
       args:
-        - type: uint32_t
+        - type: u32
           name: baudrate
     - note: Print Char
-      name: print
-      type: Serial&
+      name: print_char
+      type: "&mut Self"
       args:
-        - type: char
+        - type: u8
           name: c
     - note: Print String
-      name: print
-      type: Serial&
+      name: print_str
+      type: "&mut Self"
       args:
-        - type: const char*
+        - type: "&str"
           name: str
     - note: Print integer in hexadecimal
       name: hex
-      type: Serial&
+      type: "&mut Self"
       args:
-        - type: uint32_t
+        - type: u32
           name: num
-        - type: uint32_t
+        - type: u32
           name: digits
     - note: Print integer in decimal
       name: dec
-      type: Serial&
+      type: "&mut Self"
       args:
-        - type: uint32_t
+        - type: u32
           name: num
     - note: Receive synchronous
       name: receive
-      type: uint32_t
+      type: u32
       args: []
     - note: Receive with timeout (us)
-      name: receive
-      type: uint32_t
+      name: receive_timeout
+      type: u32
       args:
-        - type: uint32_t
+        - type: u32
           name: timeout
     - note: Receive as a integer
       name: receive_int
-      type: uint32_t
+      type: u32
       args: []

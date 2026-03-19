@@ -6,21 +6,21 @@ ports:
   - {name: sdi, type: wire, bit: 1, direct: out, side: right}
   - {name: ldac, type: wire, bit: 1, direct: out, side: right}
 software:
-  className: SPIDAC
+  struct_name: SPIDAC
   memSize: 0x10
   methods:
     - note: Analog to Digital Converter
       name: analog
-      type: void
+      type: "()"
       args:
-        - type: uint16_t
+        - type: u16
           name: value
-        - type: int
+        - type: i32
           name: buf
           default: 1
-        - type: int
+        - type: i32
           name: ga
           default: 1
-        - type: int
+        - type: i32
           name: shdn
           default: 1
